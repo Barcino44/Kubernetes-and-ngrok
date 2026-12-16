@@ -23,7 +23,10 @@ spec:
             - name: SPRING_DATASOURCE_USERNAME
               value: "root"
             - name: SPRING_DATASOURCE_PASSWORD
-              value: "password"
+              valueFrom:
+              secretKeyRef:
+                name: mysql-secret
+                key: password
 ---
 apiVersion: v1
 kind: Service
@@ -36,36 +39,4 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 8080
-      nodePort: 30000
-  type: NodePort
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  type: ClusterIP
