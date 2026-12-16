@@ -260,11 +260,6 @@ Un Service en Kubernetes es un recurso que expone un conjunto de Pods y permite 
 
 ## 3.1 BACKEND: 
 
-La estructura del backend es la siguiente.
-<p align="center">
-  <img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/46eb7d53-db53-4b20-a2cf-60493564748f" />
-</p>
-
 El archivo mvnw, no es archivo propio del repositorio, sino que es generado al momento de compilar la aplicación. Es por eso se debe descargar un compilador de java para Linux como puede ser SDKMAN. En el repositorio, el Backend ya se encuentra compilado pero si se requiere, la guia de instalación y compilación con ayuda de SDKMAN es mostrada a continuación.
 
 ````
@@ -329,7 +324,7 @@ kubectl apply -f backend-deployment.yaml
 Antes de desplegar la base de datos y el backend, crea el Secret con la contraseña (no la subas al repositorio):
 
 ```bash
-kubectl create secret generic mysql-secret --from-literal=password='<tu-contraseña>'
+kubectl create secret generic mysql-secret --from-literal=password='<contraseña>'
 ```
 
 Los datos se guardan en un PersistentVolume en `worker1`. Verifica el nombre del nodo con `kubectl get nodes`. 
@@ -343,11 +338,6 @@ kubectl apply -f mysql-deployment.yaml
 ````
 
 ## 3.3 FRONTEND
-
-La estructura del frontend es la siguiente:
-<p align="center">
-  <img width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/465c06cd-9a05-4d5c-8bd2-6c96b8517e2f" />
-</p>
 
 Entre aspectos importantes del frontend encuentran el **Dockerfile** y **ngnix.conf** para el despliegue. ***Vease en el repositorio***
 
@@ -487,7 +477,3 @@ CASTILLO, Mario. Laboratorio Práctico de Kubernetes: Deployment, ReplicaSet, Se
 https://www.youtube.com/watch?v=2iCXmroXVXs 
  
 Kubernetes. (s.f.). kubeadm init. Recuperado el 28 de marzo de 2025. Disponible en: https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/ 
-
-<p align="center">
-<img src= "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTJ6aGNrZ2JwbHJkd2c1eDdhdGU5bDdsNDd0eGgyMGxiOG9rOTNqZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W6dHvprT7oks6BpX5R/giphy.gif">
-</p>
