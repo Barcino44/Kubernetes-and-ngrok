@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: barcino/miapp-frontend:4.6
+          image: barcino/miapp-frontend:4.7
           ports:
           - containerPort: 80 
 ---

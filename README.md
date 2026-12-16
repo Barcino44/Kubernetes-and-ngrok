@@ -18,7 +18,7 @@ Espero que sea de su interés.
  
 ## 2.1 CONFIGURACIÓN PREVIA  
 
-Se parte del hecho de que es necesario el correcto aprovisionamiento de las máquinas para la configuración del cluster de Kubernetes. En este laboratorio, se instanciarán cuatro máquinas virtuales: una como nodo master, dos como nodos workers. 
+Se parte del hecho de que es necesario el correcto aprovisionamiento de las máquinas para la configuración del cluster de Kubernetes. En este laboratorio, se instanciarán tres máquinas virtuales: una como nodo master, dos como nodos workers. 
 
 Por tal motivo, cada una de estas se contará con la siguiente configuración. 
  
@@ -326,6 +326,14 @@ kubectl apply -f backend-deployment.yaml
 
 ## 3.2 BASE DE DATOS 
 
+Antes de desplegar la base de datos y el backend, crea el Secret con la contraseña (no la subas al repositorio):
+
+```bash
+kubectl create secret generic mysql-secret --from-literal=password='<tu-contraseña>'
+```
+
+Los datos se guardan en un PersistentVolume en `worker1`. Verifica el nombre del nodo con `kubectl get nodes`. 
+
 Para la base de datos, únicamente se genera el archivo **“mysql-deployment.yaml”**, debido a que no es necesaria la construcción de una imagen, en ella se emplean atributos como nombre de usuario y contraseña que deberán ser usados por el backend para su conexión con esta. ***Vease en el repositorio***.
 
 Nuevamente, se aplican los cambios con ayuda de.
@@ -347,7 +355,7 @@ Con respecto a **ngnix.conf** un aspecto clave a resaltar es el proxy-pass que p
 
 ````
 location /api/ {
-        proxy_pass http://192.168.56.11:30000/;
+        proxy_pass http://backend-service:80/;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -421,7 +429,7 @@ Tras lo anterior, podremos acceder a la página desplegada usando la ip de uno d
 <p align="center">
   <img width="600" height="159" alt="image" src="https://github.com/user-attachments/assets/dd932b4f-03a8-4aba-8420-898696bd6878" />
 </p>
-En este caso, se utilizaría el puerto de 32324 (Servicio de frontend). No se va a acceder al backend (Puerto 30000), el uso de este puerto es solo para comunicación desde el frontend hacia la API.
+En este caso, se utilizaría el puerto de 32324 (Servicio de frontend). No se accede al backend desde fuera: su servicio es de tipo ClusterIP y solo lo usa el frontend dentro del clúster.
 
 Si todo se realizó de manera correcta el resultado deberá ser el siguiente.
 
@@ -433,10 +441,10 @@ Si todo se realizó de manera correcta el resultado deberá ser el siguiente.
 
 Para finalizar se realizará el despliegue ante internet de la aplicación construida con ayuda del clúster de Kubernetes. Para esto, se realizará la exposición del servicio del Frontend usando el tunel de ngrok.
 
-Se instala ngrok con los siguientes comandos.
+Descarga ngrok desde https://ngrok.com/download (la versión para Linux) e instálalo con los siguientes comandos.
 
 ````
-unzip ngrok-stable-linux-amd64.zip
+tar -xzf ngrok-v3-stable-linux-amd64.tgz
 ````
 ````
 chmod +x ngrok
